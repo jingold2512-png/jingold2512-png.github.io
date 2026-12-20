@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#090a0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no, email=no" />
+  <title>SUPER · 全生命周期 AI 数字化解决方案架构师</title>
+  <meta name="description" content="SUPER 个人品牌 H5 官网：聚焦智慧托育、中医生活化食育、极简 AI 医疗导诊、高端艺术康养与 AI 研发效能工程。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SUPER · 全生命周期 AI 数字化解决方案架构师" />
+  <meta property="og:description" content="以 AI 重构生命全周期的温度与效率｜智慧托育 · 中医食育 · 极简导诊 · 高端艺术康养" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 极克制的星轨背景画布 -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部悬浮玻璃导航 -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="10" stroke="currentColor" stroke-opacity="0.35" />
+            <path d="M18 7L27 18L18 29L9 18L18 7Z" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="18" cy="18" r="3" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="nav-brand-name">SUPER</strong>
+          <small id="nav-brand-sub">AI · 全生命周期数字化实验室</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#vision">战略版图</a>
+        <a href="#projects">核心作品</a>
+        <a href="#ai-engine">AI 能力</a>
+        <a href="#delivery">交付体系</a>
+        <a href="#contact">合作洽谈</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换暗奢/雅白主题" title="切换曜石暗奢 / 宣纸雅白主题">
+          <span class="theme-icon-dark" aria-hidden="true">☀</span>
+          <span class="theme-icon-light" aria-hidden="true">☾</span>
+        </button>
+        <button type="button" class="btn btn-gold btn-sm" id="open-contact-modal-top">
+          预约合作
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 01. 沉浸式首屏 Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-availability">开放 2026 机构数字化定制与 AI 产品共创合作</span>
+          </div>
+
+          <p class="hero-eyebrow" id="hero-role">全生命周期 AI 数字化解决方案构建者</p>
+          <h1 class="hero-title">
+            以 <span class="gold-text">AI</span> 重构<br />
+            <span class="serif-emphasis">生命全周期</span>的温度与效率
+          </h1>
+          <p class="hero-lead" id="hero-lead"></p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-gold btn-lg">
+              <span>浏览 5 大核心作品</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" class="btn btn-ghost btn-lg" id="open-contact-modal-hero">
+              <span>预约实机演示 / 合作</span>
+            </button>
+          </div>
+
+          <div class="hero-stats" id="hero-stats" aria-label="核心成果指标"></div>
+        </div>
+
+        <!-- 右侧：生命全周期互动星图仪 -->
+        <aside class="hero-showcase reveal" aria-label="生命全周期生态星图">
+          <div class="showcase-card">
+            <div class="showcase-header">
+              <div>
+                <span class="mono-label">SUPER ECOSYSTEM · 2026</span>
+                <h2>全生命周期 AI 生态版图</h2>
+              </div>
+              <span class="live-badge">5 大核心工程</span>
+            </div>
+
+            <div class="orbit-list" id="hero-orbit-list"></div>
+
+            <div class="showcase-footer">
+              <div class="showcase-quote">
+                “从 0 岁托育到银发康养，把复杂的 AI 藏在无感的温情体验背后。”
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02. 战略版图 -->
+    <section class="section" id="vision">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="mono-label">01 / STRATEGIC ARCHITECTURE</span>
+          <h2 class="section-title">四大民生赛道，一张完整蓝图</h2>
+          <p class="section-desc">
+            拒绝华而不实的炫技 Demo，专注于<strong>懂垂直业务、守合规红线、能跑通商业闭环</strong>的实战级 AI 产品体系，围绕「幼 · 医 · 老 · 器」构建长期护城河。
+          </p>
+        </div>
+
+        <div class="lifecycle-grid" id="lifecycle-grid"></div>
+      </div>
+    </section>
+
+    <!-- 03. 核心作品展厅 -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head section-head-split reveal">
+          <div>
+            <span class="mono-label">02 / SELECTED PORTFOLIO</span>
+            <h2 class="section-title">五大精选核心工程</h2>
+            <p class="section-desc">
+              点击任意项目查看<strong>精简商业价值简报</strong>；为保护原创知识产权与架构资产，完整系统细节与实机演示面向意向合作方定向开放。
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="项目赛道筛选" id="project-filters">
+            <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">全部 (5)</button>
+            <button type="button" class="filter-chip" data-filter="daycare" role="tab" aria-selected="false">托育与食育 (2)</button>
+            <button type="button" class="filter-chip" data-filter="health" role="tab" aria-selected="false">医疗与康养 (2)</button>
+            <button type="button" class="filter-chip" data-filter="tooling" role="tab" aria-selected="false">AI 效能 (1)</button>
+          </div>
+        </div>
+
+        <div class="projects-bento" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04. AI 核心能力 -->
+    <section class="section" id="ai-engine">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="mono-label">03 / CORE AI CAPABILITIES</span>
+          <h2 class="section-title">跨行业沉淀的四大 AI 核心能力</h2>
+          <p class="section-desc">
+            兼顾前沿智能体验与严苛的隐私合规边界，可按需模块化复用至各类大健康、教育与实体服务数字化场景。
+          </p>
+        </div>
+
+        <div class="ai-console reveal">
+          <div class="ai-tabs" id="ai-tabs" role="tablist" aria-label="AI 核心能力切换"></div>
+          <div class="ai-detail-panel" id="ai-detail-panel" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. 全链路交付体系 -->
+    <section class="section section-alt" id="delivery">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="mono-label">04 / END-TO-END DELIVERY</span>
+          <h2 class="section-title">不止于开发，更交付商业闭环</h2>
+          <p class="section-desc">
+            集产品顶层设计、全端研发落地与商业叙事能力于一体，助力机构与团队高效跨越从 0 到 1 的落地鸿沟。
+          </p>
+        </div>
+
+        <div class="delivery-grid" id="delivery-grid"></div>
+      </div>
+    </section>
+
+    <!-- 06. 合作洽谈 -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <span class="mono-label">05 / COLLABORATION &amp; CONTACT</span>
+            <h2 class="section-title">让下一个有温度的 AI 产品，从这里启程</h2>
+            <p class="section-desc">
+              欢迎<strong>托育品牌、医疗康养机构、投资方及产品共创伙伴</strong>联系交流，预约 1 对 1 项目实机演示与专属方案评估。
+            </p>
+
+            <div class="coop-tags">
+              <span>机构数字化全案定制</span>
+              <span>AI 小程序 / H5 / App / 大屏</span>
+              <span>商业模式与路演策划</span>
+              <span>AI 工程效能顾问</span>
+            </div>
+
+            <div class="contact-actions">
+              <button type="button" class="btn btn-gold btn-lg" id="open-contact-modal-bottom">
+                预约实机演示 / 合作咨询
+              </button>
+              <button type="button" class="btn btn-ghost btn-lg" id="copy-email-btn">
+                <span id="copy-email-label">复制邮箱：jingold2512@gmail.com</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="identity-card">
+            <div class="identity-top">
+              <div class="identity-avatar" aria-hidden="true">S</div>
+              <div>
+                <h3 id="card-display-name">SUPER · 独立 AI 产品架构师</h3>
+                <p id="card-location">中国 · 北京 / 面向全国机构与企业合作</p>
+              </div>
+            </div>
+            <dl class="identity-meta">
+              <div>
+                <dt>核心定位</dt>
+                <dd>全生命周期 AI 数字化解决方案构建者</dd>
+              </div>
+              <div>
+                <dt>联系邮箱</dt>
+                <dd><span id="card-email">jingold2512@gmail.com</span></dd>
+              </div>
+              <div>
+                <dt>演示方式</dt>
+                <dd>支持线上腾讯会议 / 线下 1 对 1 实机演示</dd>
+              </div>
+              <div>
+                <dt>资产保护</dt>
+                <dd>全系列方案均为原创，支持专属定制授权</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="footer-year">2026</span> <strong id="footer-brand">SUPER</strong> · AI 全生命周期数字化实验室. 原创资产，保留所有权利。</p>
+      <div class="footer-links">
+        <a href="#vision">战略版图</a>
+        <a href="#projects">核心作品</a>
+        <a href="#ai-engine">AI 能力</a>
+        <a href="#contact">合作洽谈</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- H5 手机端专属底部快捷导航栏 -->
+  <nav class="mobile-dock" aria-label="移动端快捷导航">
+    <a href="#top" class="dock-item">
+      <span class="dock-icon" aria-hidden="true">◈</span>
+      <span>首页</span>
+    </a>
+    <a href="#projects" class="dock-item">
+      <span class="dock-icon" aria-hidden="true">❖</span>
+      <span>作品</span>
+    </a>
+    <a href="#ai-engine" class="dock-item">
+      <span class="dock-icon" aria-hidden="true">✦</span>
+      <span>能力</span>
+    </a>
+    <button type="button" class="dock-item dock-cta" id="mobile-dock-contact">
+      <span class="dock-icon" aria-hidden="true">✉</span>
+      <span>合作</span>
+    </button>
+  </nav>
+
+  <!-- 原生 <dialog>：精简版项目价值简报弹窗（防泄密） -->
+  <dialog id="project-dialog" class="luxury-dialog luxury-dialog-brief" aria-labelledby="dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <div>
+          <span class="mono-label" id="dialog-category">PROJECT BRIEF</span>
+          <h3 id="dialog-title">项目标题</h3>
+          <p class="dialog-subtitle" id="dialog-subtitle"></p>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="dialog-body" id="dialog-body"></div>
+      <div class="dialog-footer" id="dialog-footer"></div>
+    </div>
+  </dialog>
+
+  <!-- 原生 <dialog>：合作需求速递弹窗 -->
+  <dialog id="contact-dialog" class="luxury-dialog luxury-dialog-sm" aria-labelledby="contact-dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <div>
+          <span class="mono-label">DIRECT INQUIRY</span>
+          <h3 id="contact-dialog-title">预约演示与合作咨询</h3>
+          <p class="dialog-subtitle">填写核心意向，一键生成合作摘要，可直接复制发送微信或邮件。</p>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="关闭弹窗">✕</button>
+      </div>
+      <form id="inquiry-form" class="inquiry-form">
+        <div class="form-row">
+          <label for="inq-name">您的称呼 / 机构名称</label>
+          <input id="inq-name" name="name" type="text" required placeholder="例如：张总 · XX 托育 / XX 康养机构" />
+        </div>
+        <div class="form-row">
+          <label for="inq-type">意向项目 / 合作方向</label>
+          <select id="inq-type" name="type">
+            <option value="智托云 AI · 通用托育 SaaS 平台">智托云 AI · 通用托育 SaaS 平台</option>
+            <option value="青芽食育 · 智慧成长平台">青芽食育 · 智慧成长平台</option>
+            <option value="智医通 · 极简 AI 导诊与就医直达">智医通 · 极简 AI 导诊与就医直达</option>
+            <option value="雅集 · 艺术康养数字管家">雅集 · 艺术康养数字管家</option>
+            <option value="AI 研发中文化与效能驾驶舱">AI 研发中文化与效能驾驶舱</option>
+            <option value="其他 AI 产品全栈定制 / 顾问合作">其他 AI 产品全栈定制 / 顾问合作</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="inq-brief">期望交流事项</label>
+          <textarea id="inq-brief" name="brief" rows="3" required placeholder="例如：预约 1 对 1 实机演示、咨询机构定制报价或探讨联合共创..."></textarea>
+        </div>
+        <div class="inquiry-actions">
+          <button type="submit" class="btn btn-gold">生成并复制合作摘要</button>
+          <a id="mailto-btn" href="mailto:jingold2512@gmail.com" class="btn btn-ghost">邮件直达</a>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
